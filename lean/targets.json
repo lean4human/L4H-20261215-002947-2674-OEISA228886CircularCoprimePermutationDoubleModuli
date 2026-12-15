@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-002947-2674-OEISA228886CircularCoprimePermutationDoubleModuli",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "a2fdf32217bab23a367102f3b87c966476cb06c398459c110a19c476d59a42d6",
+      "source": {
+        "revision": "a259440586637fe4bf8038b88931b32ebc643969",
+        "path": "README.md",
+        "sha256": "c1fd567626321bb49fbe170e0ba3d7feb3b85f8d132c82e33ab0f3d0959a98b2",
+        "authors": [
+          "Uncredited OEIS contributor"
+        ],
+        "locator": "Fourth comment in the internal format of OEIS A228886, beginning We have some other similar conjectures",
+        "prior_credit": "OEIS credits Zhi-Wei Sun for the sequence entry dated September 7, 2013. The individual comment has no separate byline or date in the cited revision. Sun’s paper proposes a related conjecture whose scope excludes two and four. The supplied scope review records the counterexample at two, with a Lean formalization candidate prepared for this entry."
+      },
+      "reading": {
+        "en": {
+          "statement": "The conjecture is that for every positive integer $n$ there is a permutation $i_0,i_1,\\ldots,i_n$ of $0,1,\\ldots,n$ with $i_0=0$ and $i_n=n$ such that all the cyclic adjacent sums $i_0+i_1,i_1+i_2,\\ldots,i_{n-1}+i_n,i_n+i_0$ are relatively prime to both $2n-1$ and $2n+1$.",
+          "title": "OEIS A228886 conjecture on circular permutations and the two moduli adjacent to twice a positive integer",
+          "value": "The conjecture asks for one permutation with prescribed endpoints that meets both coprimality conditions on every cyclic edge for every positive size parameter."
+        },
+        "zh": {
+          "statement": "猜想对每个正整数 $n$，都存在 $0,1,\\ldots,n$ 的一个排列 $i_0,i_1,\\ldots,i_n$，满足 $i_0=0$、$i_n=n$，且所有循环相邻和 $i_0+i_1,i_1+i_2,\\ldots,i_{n-1}+i_n,i_n+i_0$ 都分别与 $2n-1$ 和 $2n+1$ 互素。",
+          "title": "OEIS A228886 关于所有正整数的循环排列二倍模数猜想",
+          "value": "猜想要求每个正整数规模都有一个固定首尾的排列，使每条循环边的相邻和同时满足两项互素条件。"
+        }
+      }
+    }
+  }
 }
