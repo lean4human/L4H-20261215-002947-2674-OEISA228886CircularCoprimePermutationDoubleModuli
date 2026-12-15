@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "n=0 的前提为假。n=1、2、4 都在题域内。论文替换模数的变体沿用 2、4 两个排除值。",
+      "clause": "positive-size",
+      "conclusion": "取 n=2 合法。若命题成立，必有一个 n=2 的见证排列，而固定端点与互素条件在该规模互相矛盾。",
+      "definitions": "自然数满足 0<n 当且仅当 n≥1。n 是最后一个标签和位置，排列长度为 n+1。",
+      "dependencies": "自然数全称量词和正性前提。实施件第 5 行用具体的正整数 2 实例化。",
+      "hypotheses": "第四条 %C 明写 any positive integer n。只需正性即可实例化 Target 的外层量词。",
+      "nonvacuity": "n=1 的排列 (0,1) 满足两项互素条件。n=2 的正性同样成立，故该反例命中全称断言。",
+      "quantifiers": "任取 n ∈ ℕ，满足 0<n 时才要求存在排列。存在量词位于 n 的全称量词之下，因此见证可以依赖 n。",
+      "scope_and_credit": "逐字证据为 README 第 5 行及 Target 第 4 行。全正整数范围来自无单独署名的 OEIS 第四条评论。https://oeis.org/A228886/internal",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=1 时两个端点已覆盖全部位置。n=2 时仅余一个中间位置。",
+      "clause": "permutation",
+      "conclusion": "n=2 时值域仅有 0、1、2。端点已占用 0 和 2，单射性排除中项取这两个值，因此 e 1=1，唯一顺序为 (0,1,2)。",
+      "definitions": "Fin (n+1) 的元素值恰为 0 至 n。Equiv 在两个同型的有限区间之间给出双射，按 i 读取 e i 得到原文排列。反过来，含这些标签且每个恰出现一次的排列也给出这样的双射。",
+      "dependencies": "Fin 的上界、Equiv.injective、Fin.ext 与自然数算术。实施件第 6 至 19 行使用这些事实确定中项。",
+      "hypotheses": "双射性确保任意两个不同位置的标签不同，且每个标签都被用到。见证还需同时满足两个端点条件。",
+      "nonvacuity": "任意正 n 的恒等双射是满足端点的排列。是否满足边条件可继续检验。",
+      "quantifiers": "每个满足正性前提的 n 要有一个 e。随后所有端点和循环边条件都对这个 e 断言。",
+      "scope_and_credit": "逐字证据为 README 第 5 行及 Target 第 5 行。排列的标签范围和位置范围均来自 OEIS 第四条评论。https://oeis.org/A228886/internal",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=1 时首端与末端为两个不同位置，首端条件固定其中第一个。",
+      "clause": "first-endpoint",
+      "conclusion": "n=2 时位置 1 与位置 0 不同，因而 e 1 的自然数值不能是 0。首端等式也确定闭合边的终点标签为 0。",
+      "definitions": "等式左边的 0 是 Fin (n+1) 中的第一个位置，右边的 0 是该有限值域中的零标签。",
+      "dependencies": "Fin 的零元、Equiv.injective 与 Fin.ext。实施件第 7 至 10 行用 hfirst 排除中项取零。",
+      "hypotheses": "等式与末端等式同时成立，且 e 是单射。若另一位置取值零，单射性就迫使该位置等于零。",
+      "nonvacuity": "排列 (0,1) 与 (0,1,2) 都满足首端等式，分别对应 n=1 和 n=2。",
+      "quantifiers": "每个见证 e 都须在位置零取值零。",
+      "scope_and_credit": "逐字证据为 README 第 5 行及 Target 第 6 行。首端等式来自 OEIS 第四条评论。https://oeis.org/A228886/internal",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=1 时 Fin.last 1 的值为 1。n=2 时 Fin.last 2 的值为 2，闭合边从此位置回到零位置。",
+      "clause": "last-endpoint",
+      "conclusion": "n=2 时 e 2=2，位置 1 无法取标签 2。与首端条件合用得到 e 1=1，因此从位置 1 到位置 2 的和为 3。",
+      "definitions": "Fin.last n 的自然数值是 n。左边作 e 的输入，右边给出末端标签。",
+      "dependencies": "Fin.last、其自然数值和 Equiv.injective。实施件第 11 至 14 行排除中项取 2，第 24 行用 hlast 化简相邻和。",
+      "hypotheses": "e 的单射性及 e (Fin.last n)=Fin.last n 使标签 n 只出现在最后一个位置。",
+      "nonvacuity": "每个正整数 n 的恒等双射都满足末端等式。",
+      "quantifiers": "每个见证 e 都须把最后一个位置送到最大标签。",
+      "scope_and_credit": "逐字证据为 README 第 5 行及 Target 第 6 行。末端等式来自 OEIS 第四条评论。https://oeis.org/A228886/internal",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=1 时位置 0 到 1 与位置 1 到 0 都被检查，两个和同为 1。n=2 时按位置 0、1、2 得到 1、3、2。",
+      "clause": "all-cyclic-sums",
+      "conclusion": "循环位置与原清单逐项对应。端点约束给出闭合和 n，与两个模数均互素。n=2 时位置 1 的后继是位置 2，边和为 3，随后的 gcd 检验涉及这一普通相邻边。",
+      "definitions": "finRotate (n+1) 把位置 i 移到 (i+1) 对 n+1 的余数。相邻和取两个标签的自然数值相加，因此和可超过 n，且保留原值。",
+      "dependencies": "Fin 上的循环后继及自然数强制转换。实施件第 20 至 21 行计算位置 1 的后继，第 24 行实例化该位置的边条件。",
+      "hypotheses": "i<n 时后继为 i+1。i=n 时后继为 0，故原文末项 i_n+i_0 确实被检查。",
+      "nonvacuity": "所有正 n 都有至少两个位置。即使两个位置的和相同，量词仍涵盖两个位置。",
+      "quantifiers": "固定同一个 e 后，对 Fin (n+1) 中每一个位置 i 检查它起始的边，共检查 n+1 个位置。",
+      "scope_and_credit": "逐字证据为 README 第 5 行及 Target 第 7 至 8 行。OEIS 第四条评论在相邻和列表中明列闭合项。https://oeis.org/A228886/internal",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=1 时较小模数为 1，每条边均通过这一项。对任意正 n，闭合边上 n 与 2n−1 的公因数必整除 1。",
+      "clause": "lower-modulus",
+      "conclusion": "位置 1 的第一项要求 gcd(3,3)=1，而 gcd(3,3)=3。任意见证必然导致同一矛盾，故 n=2 的存在断言为假，进而否定冻结全称命题。",
+      "definitions": "Nat.gcd s m=1 表示自然数 s 与 m 互素。因 n≥1，2n≥2，Lean 自然数减法在 2*n−1 处与通常整数减法一致。",
+      "dependencies": "自然数乘减、Nat.gcd 与合取的第一投影。实施件第 22 至 24 行把该投影化为 gcd(3,3)=1 并推出矛盾。",
+      "hypotheses": "在 n=2 时，端点与双射性确定中项为 1。边 1 到 2 的和 s=3，较小模数 m=3。",
+      "nonvacuity": "n=2 时两条边的和 1 和 2 与 3 互素，和为 3 的边失败，表明需检查每一项。",
+      "quantifiers": "对同一 e 的每条循环边都要求其边和与 2n−1 的最大公约数为 1。每条边的较小模数条件是该位置合取的第一项。",
+      "scope_and_credit": "逐字证据为 README 第 5 行及 Target 第 8 行。较小模数取自 OEIS 第四条评论。随附的范围评审记录了此反例。https://oeis.org/A228886/internal",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=1 时上模数为 3，边和为 1。对任意正 n，闭合边上 n 与 2n+1 的公因数必整除 1。",
+      "clause": "upper-modulus",
+      "conclusion": "n=2 时上模数为 5，三个边和 1、3、2 与 5 的 gcd 均为 1。原文要求两项同时成立，所以较小模数处的一处失败已足以否证目标。",
+      "definitions": "上模数在自然数中为 2*n+1。对固定边和 s，源文的 both 逐项要求 gcd(s,2n−1)=1 与 gcd(s,2n+1)=1。",
+      "dependencies": "自然数加乘、Nat.gcd 和同一全称量词下的合取。否证取第一投影便能得到矛盾，冻结命题仍显式包含第二项。",
+      "hypotheses": "每条边的第二项与第一项共享从 e、i 和循环后继算出的自然数边和。",
+      "nonvacuity": "n=2 的唯一端点固定排列通过所有上模数条件，同时在较小模数处失败，具体体现两项合取各自的要求。",
+      "quantifiers": "对同一个 n、同一个 e 和同一条边，亦要求其边和与 2n+1 的最大公约数为 1。这是逐边合取的第二项。",
+      "scope_and_credit": "逐字证据为 README 第 5 行及 Target 第 9 行。上模数及其与较小模数的合取关系取自 OEIS 第四条评论。https://oeis.org/A228886/internal",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "12197fd6faf603dc6644071e18fdf04593c2360f157081e720874ea36b80e285",
+  "repository": "lean4human/L4H-20261215-002947-2674-OEISA228886CircularCoprimePermutationDoubleModuli",
+  "reviewer_operation": "site-review-5M3ASK1_iKZpDiKLjw3EGm327azbh2a7rWeJLrZdG2k",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "永久题号 L4H-20261215-002947-2674-OEISA228886CircularCoprimePermutationDoubleModuli，冻结修订 1，来源提交 a259440586637fe4bf8038b88931b32ebc643969。review-context.json 与 HTTP 200 的 review-envelope.json 正文相等，状态为 awaiting_review。HTTP 200 的 registered-context.json 登记与已发布的修订号均为 1，永久题号、仓库和固定文件坐标相符。冻结 README 第 1、5、9、13 行的标题、陈述、出处、假设与登记和实施请求逐字相等，标题去掉 Markdown 标记。实施请求的中文标题、陈述、出处、假设与登记逐字相等。冻结 Target.lean、实施 Target.lean、登记 leanStatement 与实施请求 leanStatement 逐字节相等，末尾换行在内共 364 字节。重算 SHA-256 为 a2fdf32217bab23a367102f3b87c966476cb06c398459c110a19c476d59a42d6，与管理摘要一致。\n\n按实施 identity.json 指向的固定 oeis.html 重算 SHA-256，得到 e7f658a151f50006f45593d966f9a4fc44aded1401e761d9fbafa7040591c900。固定页面第 145 行的 %I 标识第 58 版及版本时间。第 169 行是第四条 %C，将 HTML 实体解码后可见原句 “For example, for any positive integer n there is a permutation i_0,i_1,...,i_n of 0,1,...,n with i_0 = 0 and i_n = n such that i_0 + i_1, i_1 + i_2, ..., i_{n-1} + i_n, i_n + i_0 are all relatively prime to both 2*n-1 and 2*n+1.” 冻结题面保留其正整数全称范围、一个双射见证、两个端点、闭合边和逐边的双模数合取。第 157、160 行的 %N 和第一条 %C 另述用 n−1、n+1 定义的计数及其例外。第 181 行的 a(2) 示例属于该计数。第四条 %C 无独立署名或日期。第 241 行 %A 的 “_Zhi-Wei Sun_, Sep 07 2013” 属于序列条目。第 172 行的 2013 年 9 月 10 日及孙智伟署名涉及主猜想的奇数情形，其列出的构造也见论文 Remark 3.9(ii)。登记在原始引用中留空 proposers，并以 Uncredited OEIS contributor 记录评论作者。2026 年是所引 OEIS 版本的年份，该快照无法确定评论的写入时间、作者或优先权。https://oeis.org/A228886/internal\n\n固定论文 arXiv:1309.1679v9 的 PDF 摘要为 585d2be6067c015021ceb741710b1cbb1ad46d1c71eeef33455c96e81aaba417，与相关身份记录一致。首页署名 Zhi-Wei Sun，arXiv 版本日期为 2020 年 3 月 2 日。第 12 页的 Conjecture 3.9 量化排除 2 与 4 的正整数，使用 n−1、n+1。Remark 3.9(i) 末句为 “We also guess that n ± 1 in Conjecture 3.9 can be replaced by 2n ± 1.” 因为句中只替换模数，论文变体继承两处例外。OEIS 第四条评论明言所有正整数并纳入这两个值。相关范围评审及其实施请求也保留这个区别。固定 Trureturing dossier 记载的证明范围是使用 n−1、n+1 的 Conjecture 3.9。论文变体归于孙智伟，OEIS 全正整数表述的作者归功以固定评论的署名证据为限。https://arxiv.org/pdf/1309.1679v9#page=1 https://arxiv.org/pdf/1309.1679v9#page=12 https://github.com/the-omega-institute/trureturing/blob/dbc97cd1d4a6072136eac22cb8dbba5ecd8d00a8/Problems/sun-2013-circular-coprime-permutation.md\n\n随附范围评审记录了 n=2 的反例。首尾为 0、2，双射性迫使中项为 1，故循环和依次为 1、3、2。较小模数为 3，三个 gcd 为 1、3、1。较大模数为 5，三个 gcd 均为 1。对 1 到 2 这条边的第一项 gcd 的矛盾足以否定全称命题。实施目录 Solution.lean 的 SHA-256 为 11ebf73f508de02e13f2155a1982dcf67ed19acbb34fe8e5ad1aad1664c6566e。第 3 至 5 行对冻结目标取否定并在 n=2 取见证，第 6 至 19 行以单射性和 Fin 3 的值域确定中项，第 20 至 24 行取位置 1 的循环后继，化简第一项 gcd 并得到矛盾。此处记录的是手算反例和候选源码的静态对应。\n\n实际接收格式由所给 remark3Item2/request.json 及同目录 response.json、after.json、disclosure.json 交叉核对。提交回执 HTTP 200，后续审核状态为 submitted，披露结果为 accepted。移除 agentDisclosure 后按键排序并紧凑编码为 UTF-8，重算请求 SHA-256 为 777da0229f270153680a198c2ce62446aadd9f9033ddb265293263126be8daf2，与披露的 requestDigest 相符。此证据沿用该请求的冻结坐标、proposal 和 audit 字段与类型，reading 为英中两组各三项纯文本。七个 proposal 子句在冻结 README 与 Target 中均有逐字片段，各有一个同 ID 的 audit 条目。supported 与 matches 指冻结登记和源命题的对应。反例的数学结论是源命题为假。",
+  "source_digest": "c1fd567626321bb49fbe170e0ba3d7feb3b85f8d132c82e33ab0f3d0959a98b2",
+  "target_id": "proposition"
+}
