@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "a2fdf32217bab23a367102f3b87c966476cb06c398459c110a19c476d59a42d6",
-      "source": {
-        "revision": "a259440586637fe4bf8038b88931b32ebc643969",
-        "path": "README.md",
-        "sha256": "c1fd567626321bb49fbe170e0ba3d7feb3b85f8d132c82e33ab0f3d0959a98b2",
-        "authors": [
-          "Uncredited OEIS contributor"
-        ],
-        "locator": "Fourth comment in the internal format of OEIS A228886, beginning We have some other similar conjectures",
-        "prior_credit": "OEIS credits Zhi-Wei Sun for the sequence entry dated September 7, 2013. The individual comment has no separate byline or date in the cited revision. Sun’s paper proposes a related conjecture whose scope excludes two and four. The supplied scope review records the counterexample at two, with a Lean formalization candidate prepared for this entry."
-      },
       "reading": {
         "en": {
           "statement": "The conjecture is that for every positive integer $n$ there is a permutation $i_0,i_1,\\ldots,i_n$ of $0,1,\\ldots,n$ with $i_0=0$ and $i_n=n$ such that all the cyclic adjacent sums $i_0+i_1,i_1+i_2,\\ldots,i_{n-1}+i_n,i_n+i_0$ are relatively prime to both $2n-1$ and $2n+1$.",
@@ -35,7 +23,43 @@
           "title": "OEIS A228886 关于所有正整数的循环排列二倍模数猜想",
           "value": "猜想要求每个正整数规模都有一个固定首尾的排列，使每条循环边的相邻和同时满足两项互素条件。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "n=0 被正整数前提排除。n=1 时唯一排列为 (0,1)，两个循环位置的和均为 1，模数为 1 和 3，条件成立。n=2 时唯一排列为 (0,1,2)，和为 1、3、2，模数为 3 和 5，和为 3 的边在模数 3 处失败。n=4 时 (0,2,3,1,4) 的循环和为 2、5、4、5、4，均与 7 和 9 互素。对任意正整数 n，闭合边的和为 n，与 2n±1 的最大公约数均为 1。",
+        "correspondence": {
+          "conclusion": "原评论猜想每个正整数 n 都存在一个见证排列，使 n+1 个循环相邻和各自同时通过两个最大公约数条件。n=2 的唯一端点固定排列含有和为 3 的边，它与较小模数 3 的最大公约数为 3，因而该全称命题为假。",
+          "correspondence": "Target 第 4 行给出所有正自然数，第 5 行给出有限双射见证，第 6 行固定首尾，第 7 至 9 行对每个循环位置取后继并对同一条边施加两个 gcd 等式。冻结题面、登记的 Lean 声明及实施请求对应同一命题。",
+          "definitions": "把排列读作从位置到标签的双射，位置与标签均为 0 至 n。循环后继把位置 i 移到 i+1，末位置 n 回到位置 0。相邻和在自然数中计算，互素等价于最大公约数为 1。",
+          "hypotheses": "n 遍取所有正整数，包括 2 和 4。每个 n 的见证排列必须以 0 开头、以 n 结尾。首尾条件与两项互素条件共同约束同一个排列。",
+          "reviewer": "site-review-5M3ASK1_iKZpDiKLjw3EGm327azbh2a7rWeJLrZdG2k",
+          "scope": "本审查覆盖冻结修订 1、第四条 OEIS 评论、原题的数学反例和静态否证候选。OEIS 的 %N 与第一条 %C 使用 n−1 和 n+1。孙智伟论文第 12 页 Remark 3.9(i) 的末句仅替换 Conjecture 3.9 的模数，沿用其 n≠2、4 的限制。OEIS 的 %A 署名属于序列条目，第四条评论无单独署名或日期。https://oeis.org/A228886/internal https://arxiv.org/pdf/1309.1679v9#page=12",
+          "source_statement": "OEIS A228886 内部格式第 58 版的第四条 %C 以 “We have some other similar conjectures.” 开头，紧接着对 “any positive integer n” 要求 0 至 n 的一个固定首尾排列，使全部循环相邻和分别与 2n−1 和 2n+1 互素。版本行 %I 为 Jul 08 2026 13:57:17。https://oeis.org/A228886/internal"
+        },
+        "dependencies": "Target 导入 Mathlib，用 Fin、Equiv、Fin.last、finRotate、自然数强制转换和 Nat.gcd 表达题意。Solution.lean 导入 Target，用双射的单射性、Fin.ext、有限值域和自然数算术推出反例。其 Lean 状态为静态核对的候选。",
+        "domains": "n 是满足 0<n 的自然数。对每个 n，位置和值都在 Fin (n+1) 中，分别代表整数 0 至 n。相邻标签先取自然数值再相加，两项模数也是自然数。",
+        "evidence": {
+          "audit_sha256": "96a30d2317e559c814048350dc31be0c24be1df6e93f0032a707d3a581eb076e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "12197fd6faf603dc6644071e18fdf04593c2360f157081e720874ea36b80e285"
+        },
+        "nonvacuity": "每个正整数 n 的恒等排列都满足端点要求。n=1 的恒等排列满足全部条件，n=2 有满足端点的排列但不存在满足全部条件的排列。",
+        "preparer": "site-publication-a259440586637fe4bf8038b88931b32ebc643969",
+        "reviewer": "site-review-5M3ASK1_iKZpDiKLjw3EGm327azbh2a7rWeJLrZdG2k",
+        "source_sha256": "c1fd567626321bb49fbe170e0ba3d7feb3b85f8d132c82e33ab0f3d0959a98b2",
+        "target_digest": "a2fdf32217bab23a367102f3b87c966476cb06c398459c110a19c476d59a42d6"
+      },
+      "source": {
+        "authors": [
+          "Uncredited OEIS contributor"
+        ],
+        "locator": "Fourth comment in the internal format of OEIS A228886, beginning We have some other similar conjectures",
+        "path": "README.md",
+        "prior_credit": "OEIS credits Zhi-Wei Sun for the sequence entry dated September 7, 2013. The individual comment has no separate byline or date in the cited revision. Sun’s paper proposes a related conjecture whose scope excludes two and four. The supplied scope review records the counterexample at two, with a Lean formalization candidate prepared for this entry.",
+        "revision": "a259440586637fe4bf8038b88931b32ebc643969",
+        "sha256": "c1fd567626321bb49fbe170e0ba3d7feb3b85f8d132c82e33ab0f3d0959a98b2"
+      },
+      "state": "ready",
+      "target_digest": "a2fdf32217bab23a367102f3b87c966476cb06c398459c110a19c476d59a42d6"
     }
   }
 }
